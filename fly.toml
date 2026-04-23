@@ -1,28 +1,31 @@
-# fly.toml — app name must be globally unique on Fly.io.
-# Run `fly launch` to have Fly pick a unique name, or change "j-diary" below
-# and run `fly app create <your-name>` first.
-app            = "j-diary"
-primary_region = "iad"
+# fly.toml app configuration file generated for j-diary on 2026-04-23T04:26:06Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'j-diary'
+primary_region = 'ams'
 
 [build]
 
 [env]
-  PORT    = "3000"
-  HOST    = "0.0.0.0"
-  DB_PATH = "/data/journal.db"
+  DB_PATH = '/data/journal.db'
+  HOST = '0.0.0.0'
+  PORT = '3000'
+
+[[mounts]]
+  source = 'journal_data'
+  destination = '/data'
 
 [http_service]
-  internal_port        = 3000
-  force_https          = true
-  auto_stop_machines   = true
-  auto_start_machines  = true
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
   min_machines_running = 0
 
 [[vm]]
-  memory   = "256mb"
-  cpu_kind = "shared"
-  cpus     = 1
-
-[[mounts]]
-  source      = "journal_data"
-  destination = "/data"
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256
